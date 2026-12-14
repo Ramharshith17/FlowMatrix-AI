@@ -185,7 +185,7 @@ Interested in transforming raw data into meaningful business insights using Pyth
 
 **GitHub:** [Ramharshith17](https://github.com/Ramharshith17)
 
-**Areas of Interest:** Data Analytics | Business Analytics | Business Intelligence | Customer Analytics | Predictive Analytics**
+**Areas of Interest:** Data Analytics | Business Analytics | Data Engineering | Business Intelligence | Customer Analytics | Predictive Analytics**
 
 *Building data-driven solutions to solve real-world business problems.*
 
