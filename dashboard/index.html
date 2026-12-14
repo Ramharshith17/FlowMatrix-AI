@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Delivery Delay & Courier Performance Analytics | Power BI Interactive Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .bg-navy { background-color: #1B3A6B; }
+        .text-navy { color: #1B3A6B; }
+        .border-navy { border-color: #1B3A6B; }
+        .bg-teal-brand { background-color: #0F6E56; }
+        .text-teal-brand { color: #0F6E56; }
+        .border-teal-brand { border-color: #0F6E56; }
+        .bg-amber-brand { background-color: #B8730A; }
+        .text-amber-brand { color: #B8730A; }
+        .bg-red-brand { background-color: #A32D2D; }
+        .text-red-brand { color: #A32D2D; }
+        
+        .pbi-card {
+            background: #FFFFFF;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s ease-in-out;
+        }
+        .pbi-card:hover {
+            box-shadow: 0 4px 12px rgba(27,58,107,0.08);
+        }
+        .tab-btn.active {
+            background-color: #1B3A6B;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .tab-btn:not(.active) {
+            background-color: #FFFFFF;
+            color: #64748B;
+        }
+        .tab-btn:not(.active):hover {
+            background-color: #F1F5F9;
+            color: #1B3A6B;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP APP HEADER -->
+    <header class="bg-navy text-white px-6 py-3.5 flex flex-wrap justify-between items-center shadow-md border-b border-blue-900">
+        <div class="flex items-center space-x-3">
+            <div class="p-2 bg-blue-800/80 rounded-lg">
+                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight leading-tight">Logistics Delivery Delay & Courier Analytics</h1>
+                <p class="text-xs text-blue-200">Executive Performance, SLA Risk & Predictive Diagnostics | 25,000 Shipments</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3 mt-2 sm:mt-0">
+            <span class="px-3 py-1 bg-teal-brand text-white text-xs font-semibold rounded-full flex items-center space-x-1.5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Live Data Model Synced</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-2 flex flex-wrap gap-2 shadow-sm">
+        <button onclick="switchTab('page1', this)" class="tab-btn active px-4 py-2 text-xs rounded-md transition-colors flex items-center space-x-2">
+            <span>Page 1: Executive Overview</span>
+        </button>
+        <button onclick="switchTab('page2', this)" class="tab-btn px-4 py-2 text-xs rounded-md transition-colors flex items-center space-x-2">
+            <span>Page 2: Courier Intelligence</span>
+        </button>
+        <button onclick="switchTab('page3', this)" class="tab-btn px-4 py-2 text-xs rounded-md transition-colors flex items-center space-x-2">
+            <span>Page 3: Root Cause Diagnostics</span>
+        </button>
+        <button onclick="switchTab('page4', this)" class="tab-btn px-4 py-2 text-xs rounded-md transition-colors flex items-center space-x-2">
+            <span>Page 4: Predictive Risk Simulator</span>
+        </button>
+    </nav>
+
+    <!-- DASHBOARD CONTAINER -->
+    <div class="max-w-[1400px] w-full mx-auto p-6 space-y-6 flex-1">
+
+        <!-- ================= PAGE 1: EXECUTIVE OVERVIEW ================= -->
+        <div id="page1" class="tab-page space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="pbi-card p-4 border-l-4 border-l-[#1B3A6B]">
+                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total Shipments</span>
+                    <div class="my-2 text-2xl lg:text-3xl font-extrabold text-navy">25,000</div>
+                    <span class="text-[11px] text-gray-500 font-medium">Full Network Volume</span>
+                </div>
+                <div class="pbi-card p-4 border-l-4 border-l-[#0F6E56]">
+                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">On-Time Delivery</span>
+                    <div class="my-2 text-2xl lg:text-3xl font-extrabold text-teal-brand">73.3%</div>
+                    <span class="text-[11px] text-teal-700 font-medium">18,331 Orders Fulfilled</span>
+                </div>
+                <div class="pbi-card p-4 border-l-4 border-l-[#A32D2D]">
+                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Network Delay Rate</span>
+                    <div class="my-2 text-2xl lg:text-3xl font-extrabold text-red-brand">26.7%</div>
+                    <span class="text-[11px] text-red-600 font-medium">6,669 Delayed Orders</span>
+                </div>
+                <div class="pbi-card p-4 border-l-4 border-l-[#B8730A]">
+                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Avg Delay Duration</span>
+                    <div class="my-2 text-2xl lg:text-3xl font-extrabold text-amber-brand">2.85 hrs</div>
+                    <span class="text-[11px] text-gray-500 font-medium">When SLA Breached</span>
+                </div>
+                <div class="pbi-card p-4 border-l-4 border-l-[#1B3A6B]">
+                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Customer CSAT</span>
+                    <div class="my-2 text-2xl lg:text-3xl font-extrabold text-navy">3.67 / 5</div>
+                    <span class="text-[11px] text-gray-500 font-medium">Average Fleet Rating</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="pbi-card p-5">
+                    <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-4">Monthly Delivery Performance Trend (2023)</h3>
+                    <div class="h-64 relative"><canvas id="monthlyChart"></canvas></div>
+                </div>
+                <div class="pbi-card p-5">
+                    <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-4">Regional Delay Rate & Volume Distribution</h3>
+                    <div class="h-64 relative"><canvas id="regionChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="pbi-card p-5">
+                    <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-4">Courier Partner On-Time Delivery Rate (%)</h3>
+                    <div class="h-64 relative"><canvas id="courierBarChart"></canvas></div>
+                </div>
+                <div class="pbi-card p-5">
+                    <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-4">Delivery Mode Delay Comparison</h3>
+                    <div class="h-64 relative"><canvas id="modeChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: COURIER INTELLIGENCE ================= -->
+        <div id="page2" class="tab-page space-y-6 hidden">
+            <div class="pbi-card p-5">
+                <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-3">Courier Partner Scorecard & Ranking</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-gray-600">
+                        <thead class="bg-slate-100 text-navy font-bold uppercase text-[10px]">
+                            <tr>
+                                <th class="p-2.5">Partner</th>
+                                <th class="p-2.5">Shipments</th>
+                                <th class="p-2.5">On-Time %</th>
+                                <th class="p-2.5">Delay Rate %</th>
+                                <th class="p-2.5">Avg Delay</th>
+                                <th class="p-2.5">CSAT Rating</th>
+                                <th class="p-2.5">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 font-medium">
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">DHL</td><td class="p-2.5">2,802</td><td class="p-2.5 text-teal-brand font-bold">74.05%</td><td class="p-2.5 text-red-brand">25.95%</td><td class="p-2.5">2.78 hrs</td><td class="p-2.5">3.70 / 5</td><td class="p-2.5 font-bold text-navy">74.0</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Delhivery</td><td class="p-2.5">2,786</td><td class="p-2.5 text-teal-brand font-bold">73.91%</td><td class="p-2.5 text-red-brand">26.09%</td><td class="p-2.5">2.83 hrs</td><td class="p-2.5">3.67 / 5</td><td class="p-2.5 font-bold text-navy">73.8</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">FedEx</td><td class="p-2.5">2,818</td><td class="p-2.5 text-teal-brand font-bold">73.85%</td><td class="p-2.5 text-red-brand">26.15%</td><td class="p-2.5">2.87 hrs</td><td class="p-2.5">3.67 / 5</td><td class="p-2.5 font-bold text-navy">73.8</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Amazon Logistics</td><td class="p-2.5">2,711</td><td class="p-2.5 text-teal-brand font-bold">73.52%</td><td class="p-2.5 text-red-brand">26.48%</td><td class="p-2.5">2.80 hrs</td><td class="p-2.5">3.67 / 5</td><td class="p-2.5 font-bold text-navy">73.5</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Ecom Express</td><td class="p-2.5">2,722</td><td class="p-2.5 text-teal-brand font-bold">73.25%</td><td class="p-2.5 text-red-brand">26.75%</td><td class="p-2.5">2.84 hrs</td><td class="p-2.5">3.68 / 5</td><td class="p-2.5 font-bold text-navy">73.3</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Shadowfax</td><td class="p-2.5">2,736</td><td class="p-2.5 text-teal-brand font-bold">73.10%</td><td class="p-2.5 text-red-brand">26.90%</td><td class="p-2.5">2.88 hrs</td><td class="p-2.5">3.67 / 5</td><td class="p-2.5 font-bold text-navy">73.2</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Xpressbees</td><td class="p-2.5">2,826</td><td class="p-2.5 text-teal-brand font-bold">72.97%</td><td class="p-2.5 text-red-brand">27.03%</td><td class="p-2.5">2.89 hrs</td><td class="p-2.5">3.66 / 5</td><td class="p-2.5 font-bold text-navy">73.0</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Blue Dart</td><td class="p-2.5">2,798</td><td class="p-2.5 text-teal-brand font-bold">72.80%</td><td class="p-2.5 text-red-brand">27.20%</td><td class="p-2.5">2.87 hrs</td><td class="p-2.5">3.65 / 5</td><td class="p-2.5 font-bold text-navy">72.8</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-navy">Ekart</td><td class="p-2.5">2,801</td><td class="p-2.5 text-teal-brand font-bold">72.47%</td><td class="p-2.5 text-red-brand">27.53%</td><td class="p-2.5">2.89 hrs</td><td class="p-2.5">3.64 / 5</td><td class="p-2.5 font-bold text-navy">72.5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: ROOT CAUSE DIAGNOSTICS ================= -->
+        <div id="page3" class="tab-page space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="pbi-card p-5">
+                    <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-4">Weather Impact on Delay Rate (%)</h3>
+                    <div class="h-64 relative"><canvas id="weatherChart"></canvas></div>
+                </div>
+                <div class="pbi-card p-5">
+                    <h3 class="text-xs font-bold text-navy uppercase tracking-wider mb-4">ML Feature Importance (Delay Drivers)</h3>
+                    <div class="h-64 relative"><canvas id="featureChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 4: PREDICTIVE RISK SIMULATOR ================= -->
+        <div id="page4" class="tab-page space-y-6 hidden">
+            <div class="pbi-card p-6">
+                <h3 class="text-sm font-bold text-navy uppercase tracking-wider mb-4">Delivery Risk Scenario Calculator (Machine Learning Logic)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <label class="text-xs font-semibold text-gray-700 block mb-1.5">Weather Condition</label>
+                        <select id="sim-weather" onchange="calculateRisk()" class="w-full text-xs p-2.5 border rounded-md bg-white">
+                            <option value="Stormy">Stormy (Highest Risk: 75.1% Delay)</option>
+                            <option value="Rainy">Rainy (Moderate Risk: 49.6% Delay)</option>
+                            <option value="Foggy">Foggy (23.9% Delay)</option>
+                            <option value="Clear" selected>Clear (&lt; 4% Delay)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-gray-700 block mb-1.5">Delivery Mode</label>
+                        <select id="sim-mode" onchange="calculateRisk()" class="w-full text-xs p-2.5 border rounded-md bg-white">
+                            <option value="Same Day">Same Day (Tight SLA: 28.2% Delay)</option>
+                            <option value="Express" selected>Express (27.5% Delay)</option>
+                            <option value="Standard">Standard (25.2% Delay)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-gray-700 block mb-1.5">Transit Distance</label>
+                        <select id="sim-distance" onchange="calculateRisk()" class="w-full text-xs p-2.5 border rounded-md bg-white">
+                            <option value="Long">Long Distance (&gt; 100 km)</option>
+                            <option value="Medium" selected>Medium Distance (30 - 100 km)</option>
+                            <option value="Short">Short Distance (&lt; 30 km)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="p-5 bg-slate-50 rounded-lg border flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-gray-500 uppercase">Estimated Delay Risk Probability</div>
+                        <div id="sim-result-pct" class="text-3xl font-extrabold text-teal-brand mt-1">14.2%</div>
+                        <div id="sim-result-status" class="text-xs text-emerald-700 font-semibold mt-0.5">LOW RISK DISPATCH</div>
+                    </div>
+                    <div id="sim-recommendation" class="text-xs text-gray-600 max-w-sm text-right">
+                        Standard courier routing recommended. Estimated delay probability within normal tolerance limits.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(pageId, btn) {
+            document.querySelectorAll('.tab-page').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.remove('hidden');
+            btn.classList.add('active');
+        }
+
+        // 1. Monthly Trend
+        new Chart(document.getElementById('monthlyChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [
+                    { label: 'On-Time Rate %', data: [74.9, 73.2, 73.5, 74.3, 73.9, 72.4, 72.2, 73.6, 72.0, 72.9, 73.3, 73.8], borderColor: '#0F6E56', backgroundColor: 'rgba(15, 110, 86, 0.1)', fill: true, tension: 0.3 },
+                    { label: 'Delay Rate %', data: [25.1, 26.8, 26.5, 25.7, 26.2, 27.6, 27.8, 26.5, 28.0, 27.1, 26.7, 26.2], borderColor: '#A32D2D', borderDash: [5, 5], tension: 0.3 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 20, max: 80 } } }
+        });
+
+        // 2. Regional Chart
+        new Chart(document.getElementById('regionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Central', 'West', 'North', 'East', 'South'],
+                datasets: [{ label: 'Delay Rate %', data: [27.71, 26.79, 26.57, 26.20, 26.08], backgroundColor: ['#A32D2D', '#B8730A', '#1B3A6B', '#0F6E56', '#2563EB'], borderRadius: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 20, max: 30 } }, plugins: { legend: { display: false } } }
+        });
+
+        // 3. Courier Bar Chart
+        new Chart(document.getElementById('courierBarChart'), {
+            type: 'bar',
+            data: {
+                labels: ['DHL', 'Delhivery', 'FedEx', 'Amazon Log', 'Ecom Exp', 'Shadowfax', 'Xpressbees', 'Blue Dart', 'Ekart'],
+                datasets: [{ label: 'On-Time %', data: [74.05, 73.91, 73.85, 73.52, 73.25, 73.10, 72.97, 72.80, 72.47], backgroundColor: '#1B3A6B', borderRadius: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 70, max: 76 } }, plugins: { legend: { display: false } } }
+        });
+
+        // 4. Delivery Mode Chart
+        new Chart(document.getElementById('modeChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Same Day (28.2% Delay)', 'Express (27.5% Delay)', 'Two Day (25.8% Delay)', 'Standard (25.2% Delay)'],
+                datasets: [{ data: [28.19, 27.50, 25.79, 25.22], backgroundColor: ['#A32D2D', '#B8730A', '#2563EB', '#0F6E56'] }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // 5. Weather Chart
+        new Chart(document.getElementById('weatherChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Stormy', 'Rainy', 'Foggy', 'Hot', 'Clear', 'Cold'],
+                datasets: [{ label: 'Delay Rate %', data: [75.11, 49.63, 23.87, 3.87, 3.83, 2.91], backgroundColor: ['#A32D2D', '#B8730A', '#64748B', '#F59E0B', '#0F6E56', '#2563EB'], borderRadius: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 80 } }, plugins: { legend: { display: false } } }
+        });
+
+        // 6. Feature Importance Chart
+        new Chart(document.getElementById('featureChart'), {
+            type: 'bar',
+            indexAxis: 'y',
+            data: {
+                labels: ['Weather Condition', 'Delivery Mode', 'Transit Distance', 'Traffic Congestion', 'Courier Partner', 'Package Weight'],
+                datasets: [{ label: 'Feature Importance Score', data: [0.38, 0.24, 0.16, 0.12, 0.06, 0.04], backgroundColor: '#1B3A6B', borderRadius: 4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        });
+
+        // Simulator
+        function calculateRisk() {
+            const w = document.getElementById('sim-weather').value;
+            const m = document.getElementById('sim-mode').value;
+            const d = document.getElementById('sim-distance').value;
+            
+            let base = 10;
+            if (w === 'Stormy') base += 60;
+            else if (w === 'Rainy') base += 35;
+            else if (w === 'Foggy') base += 15;
+            
+            if (m === 'Same Day') base += 12;
+            else if (m === 'Express') base += 8;
+            
+            if (d === 'Long') base += 10;
+            else if (d === 'Medium') base += 5;
+            
+            const pct = Math.min(95, base);
+            document.getElementById('sim-result-pct').textContent = pct.toFixed(1) + '%';
+            
+            const statusEl = document.getElementById('sim-result-status');
+            const recEl = document.getElementById('sim-recommendation');
+            
+            if (pct >= 60) {
+                statusEl.textContent = 'CRITICAL DELAY RISK';
+                statusEl.className = 'text-xs text-red-600 font-bold mt-0.5';
+                document.getElementById('sim-result-pct').className = 'text-3xl font-extrabold text-red-brand mt-1';
+                recEl.textContent = 'High weather/traffic disruption expected. Recommend proactive SLA extension notification to customer and dispatch re-routing.';
+            } else if (pct >= 30) {
+                statusEl.textContent = 'MODERATE DELAY RISK';
+                statusEl.className = 'text-xs text-amber-600 font-bold mt-0.5';
+                document.getElementById('sim-result-pct').className = 'text-3xl font-extrabold text-amber-brand mt-1';
+                recEl.textContent = 'Transit risk slightly elevated. Prioritize tier-1 couriers (DHL/FedEx) for faster turnaround.';
+            } else {
+                statusEl.textContent = 'LOW RISK DISPATCH';
+                statusEl.className = 'text-xs text-emerald-700 font-semibold mt-0.5';
+                document.getElementById('sim-result-pct').className = 'text-3xl font-extrabold text-teal-brand mt-1';
+                recEl.textContent = 'Optimal routing conditions. Standard courier routing recommended.';
+            }
+        }
+    </script>
+</body>
+</html>

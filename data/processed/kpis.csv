@@ -1,0 +1,2 @@
+total_orders,on_time_orders,delayed_orders,on_time_pct,delay_pct,avg_delay_hours,avg_customer_rating,high_risk_regions_count
+25000,18331,6669,73.32,26.68,2.85,3.67,0

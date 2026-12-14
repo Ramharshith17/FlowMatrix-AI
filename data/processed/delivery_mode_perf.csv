@@ -1,0 +1,5 @@
+delivery_mode,total_orders,on_time_pct,delay_rate,avg_delay_hours
+Same Day,6279,71.81,28.19,2.81
+Express,6233,72.5,27.5,2.86
+Two Day,6302,74.21,25.79,2.89
+Standard,6186,74.78,25.22,2.84

@@ -1,0 +1,10 @@
+delivery_partner,total_orders,on_time_pct,delay_rate,avg_delay_hours,avg_rating,courier_score,status
+Dhl,2802,74.05,25.95,2.78,3.7,74.0,Good
+Delhivery,2786,73.91,26.09,2.83,3.67,73.8,Good
+Fedex,2818,73.85,26.15,2.87,3.67,73.8,Good
+Amazon Logistics,2711,73.52,26.48,2.8,3.67,73.5,Good
+Ecom Express,2722,73.25,26.75,2.84,3.68,73.3,Good
+Shadowfax,2736,73.1,26.9,2.88,3.67,73.2,Good
+Xpressbees,2826,72.97,27.03,2.89,3.66,73.0,Good
+Blue Dart,2798,72.8,27.2,2.87,3.65,72.8,Good
+Ekart,2801,72.47,27.53,2.89,3.64,72.5,Good

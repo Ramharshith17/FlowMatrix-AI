@@ -1,0 +1,46 @@
+delivery_partner,region,total_orders,delayed_orders,delay_rate,avg_delay_hours,avg_rating
+Ekart,South,548,166,30.29,2.96,3.58
+Ecom Express,North,525,155,29.52,2.92,3.66
+Blue Dart,Central,565,166,29.38,2.75,3.6
+Ekart,Central,530,153,28.87,2.88,3.6
+Dhl,Central,596,172,28.86,2.85,3.65
+Fedex,Central,572,162,28.32,2.69,3.66
+Xpressbees,Central,569,161,28.3,2.85,3.62
+Xpressbees,West,571,161,28.2,2.81,3.67
+Shadowfax,West,537,151,28.12,2.93,3.63
+Xpressbees,North,587,165,28.11,2.84,3.63
+Delhivery,East,546,153,28.02,3.0,3.67
+Amazon Logistics,West,554,155,27.98,2.9,3.63
+Shadowfax,East,511,142,27.79,2.61,3.65
+Blue Dart,North,575,159,27.65,2.9,3.69
+Shadowfax,Central,561,154,27.45,2.95,3.64
+Ecom Express,Central,528,143,27.08,2.78,3.73
+Blue Dart,East,533,144,27.02,3.06,3.66
+Xpressbees,South,559,151,27.01,2.94,3.64
+Ekart,West,580,156,26.9,2.81,3.68
+Ekart,East,591,159,26.9,2.92,3.64
+Ecom Express,East,524,140,26.72,2.74,3.64
+Fedex,East,578,154,26.64,2.92,3.61
+Amazon Logistics,North,541,144,26.62,2.65,3.7
+Fedex,North,557,148,26.57,3.11,3.64
+Blue Dart,West,579,153,26.42,2.84,3.63
+Dhl,West,545,144,26.42,2.63,3.68
+Amazon Logistics,Central,549,145,26.41,2.86,3.63
+Ecom Express,West,587,155,26.41,2.97,3.66
+Shadowfax,South,565,149,26.37,2.92,3.7
+Delhivery,North,528,139,26.33,2.6,3.64
+Delhivery,West,559,146,26.12,2.92,3.7
+Amazon Logistics,South,554,144,25.99,2.75,3.68
+Dhl,South,556,142,25.54,2.86,3.66
+Blue Dart,South,546,139,25.46,2.79,3.67
+Delhivery,South,563,143,25.4,2.92,3.64
+Amazon Logistics,East,513,130,25.34,2.83,3.71
+Shadowfax,North,562,140,24.91,2.96,3.71
+Ekart,North,552,137,24.82,2.83,3.7
+Delhivery,Central,590,146,24.75,2.71,3.68
+Fedex,West,583,144,24.7,2.87,3.74
+Dhl,North,522,128,24.52,2.66,3.74
+Fedex,South,528,129,24.43,2.78,3.71
+Ecom Express,South,558,135,24.19,2.76,3.72
+Dhl,East,583,141,24.19,2.86,3.75
+Xpressbees,East,540,126,23.33,3.06,3.74

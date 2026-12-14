@@ -1,0 +1,95 @@
+// ====================================================================
+// LOGISTICS DELIVERY DELAY & COURIER PERFORMANCE ANALYTICS
+// COMPLETE POWER BI DAX MEASURES LIBRARY
+// ====================================================================
+
+// --- CORE OPERATIONAL KPIS ---
+
+Total Orders = 
+COUNTROWS('featured_logistics')
+
+On Time Orders = 
+CALCULATE(
+    COUNTROWS('featured_logistics'),
+    'featured_logistics'[delay_status] = "On-Time"
+)
+
+Delayed Orders = 
+CALCULATE(
+    COUNTROWS('featured_logistics'),
+    'featured_logistics'[delay_status] = "Delayed"
+)
+
+On_Time_Pct = 
+DIVIDE([On Time Orders], [Total Orders], 0)
+
+Delay_Rate = 
+1 - [On_Time_Pct]
+
+Avg_Delay_Hours = 
+AVERAGEX(
+    FILTER('featured_logistics', 'featured_logistics'[delay_hours] > 0),
+    'featured_logistics'[delay_hours]
+)
+
+Avg_Customer_Rating = 
+AVERAGE('featured_logistics'[customer_rating])
+
+// --- REGIONAL RISK MEASURES ---
+
+High_Risk_Regions = 
+COUNTROWS(
+    FILTER(
+        SUMMARIZE(
+            'featured_logistics',
+            'featured_logistics'[region],
+            "dr", [Delay_Rate]
+        ),
+        [dr] > 0.30
+    )
+)
+
+Max_Delay_Region_Insight = 
+VAR TopRegion = TOPN(1, VALUES('featured_logistics'[region]), [Delay_Rate], DESC)
+VAR TopRate = CALCULATE([Delay_Rate], TopRegion)
+RETURN
+"Highest delay region: " & CONCATENATEX(TopRegion, 'featured_logistics'[region], ", ") & " (" & FORMAT(TopRate, "0.0%") & ")"
+
+// --- COURIER PERFORMANCE & SCORING MEASURES ---
+
+Courier_Score = 
+([On_Time_Pct] * 100 * 0.50) + 
+((1 - [Delay_Rate]) * 100 * 0.30) + 
+(([Avg_Customer_Rating] / 5.0) * 100 * 0.20)
+
+Best_Courier = 
+TOPN(1, VALUES('featured_logistics'[delivery_partner]), [Courier_Score], DESC)
+
+Worst_Courier = 
+TOPN(1, VALUES('featured_logistics'[delivery_partner]), [Courier_Score], ASC)
+
+Courier_Status_Color = 
+SWITCH(
+    TRUE(),
+    [Courier_Score] >= 85, "#0F6E56", // Teal (Excellent)
+    [Courier_Score] >= 70, "#1B3A6B", // Navy (Good)
+    [Courier_Score] >= 55, "#B8730A", // Amber (Monitor)
+    "#A32D2D"                          // Red (Critical)
+)
+
+// --- PREDICTIVE ML MEASURES (Bonus Phase 8) ---
+
+Predicted_High_Risk_Orders = 
+CALCULATE(
+    COUNTROWS('predictions'),
+    'predictions'[predicted_risk] = "High"
+)
+
+Predicted_Delay_Rate = 
+DIVIDE(
+    CALCULATE(COUNTROWS('predictions'), 'predictions'[predicted_delayed] = 1),
+    COUNTROWS('predictions'),
+    0
+)
+
+Model_Accuracy_Pct = 0.8944

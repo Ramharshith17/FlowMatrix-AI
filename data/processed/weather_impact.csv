@@ -1,0 +1,7 @@
+weather_condition,total_orders,on_time_pct,delay_rate,avg_delay_hours
+Stormy,4198,24.89,75.11,2.83
+Rainy,4171,50.37,49.63,2.87
+Foggy,4219,76.13,23.87,2.84
+Hot,4130,96.13,3.87,2.75
+Clear,4124,96.17,3.83,2.97
+Cold,4158,97.09,2.91,2.93

@@ -1,0 +1,6 @@
+region,total_orders,on_time_pct,delay_rate,avg_delay_hours,avg_customer_rating
+Central,5060,72.29,27.71,2.81,3.65
+West,5095,73.21,26.79,2.86,3.67
+North,4949,73.43,26.57,2.84,3.68
+East,4919,73.8,26.2,2.89,3.68
+South,4977,73.92,26.08,2.86,3.67
